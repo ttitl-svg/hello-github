@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workout Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <button id="back-btn" class="back-btn hidden" aria-label="Go back">&larr;</button>
+    <h1>Workout Tracker</h1>
+  </header>
+
+  <main>
+    <!-- VIEW: Paste Plan -->
+    <section id="view-input">
+      <p class="view-subtitle">Paste your workout plan below. Include exercises, sets, reps, and equipment.</p>
+      <textarea id="plan-input" placeholder="Example:
+1. Bench Press - 4x8 with barbell
+2. Dumbbell Rows: 3 sets of 12 reps
+3. Cable Flyes - 3x15, cable machine
+4. Push-ups: 3 sets, 20 reps (bodyweight)
+5. Lat Pulldown - 4x10, cable machine"></textarea>
+      <button id="parse-btn" class="btn btn-primary">Parse Plan</button>
+    </section>
+
+    <!-- VIEW: Edit Plan -->
+    <section id="view-editor" class="hidden">
+      <div id="exercise-list"></div>
+      <button id="add-exercise-btn" class="btn btn-secondary">+ Add Exercise</button>
+      <button id="start-workout-btn" class="btn btn-primary">Start Workout</button>
+    </section>
+
+    <!-- VIEW: Workout Runner -->
+    <section id="view-runner" class="hidden">
+      <div id="runner-progress"></div>
+      <div id="runner-card"></div>
+      <div id="rest-timer-container" class="hidden">
+        <svg id="timer-ring" viewBox="0 0 120 120" width="160" height="160">
+          <circle cx="60" cy="60" r="54" class="timer-bg"></circle>
+          <circle cx="60" cy="60" r="54" class="timer-fg" stroke-dasharray="339.292" stroke-dashoffset="0"></circle>
+        </svg>
+        <div id="timer-text">60</div>
+        <div id="rest-options">
+          <button class="rest-opt" data-rest="30">30s</button>
+          <button class="rest-opt" data-rest="60">60s</button>
+          <button class="rest-opt active" data-rest="90">90s</button>
+          <button class="rest-opt" data-rest="120">120s</button>
+        </div>
+      </div>
+      <div id="runner-actions"></div>
+    </section>
+
+    <!-- VIEW: Workout Complete -->
+    <section id="view-complete" class="hidden">
+      <div class="complete-content">
+        <div class="complete-icon">&#10003;</div>
+        <h2>Workout Complete!</h2>
+        <div id="complete-stats"></div>
+        <button id="new-workout-btn" class="btn btn-primary">New Workout</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
